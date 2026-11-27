@@ -33,7 +33,14 @@ def run():
 
     publish_url = sushi_config["canonical"] + "/" + sushi_config["version"]
     try:
-        args = ["-no-sushi", "-ig .", f"-publish {publish_url}"]
+        args = [
+            "-no-sushi",
+            "-ig .",
+            f"-publish {publish_url}",
+            "-allow-committed-scripts",
+            "-trust-template",
+            "all",
+        ]
         java.run_jar(JAR, check=True, *args)
         log.succ("IG Publisher run successful")
 
